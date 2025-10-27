@@ -366,7 +366,7 @@ class Reach(object):
         else:
             return self.vectors[index]
 
-    def bow(self, tokens: Union[List[str], str], remove_oov: bool = False) -> List[int]:
+    def bow(self, tokens: Union[List[str], str], remove_oov: bool=False) ->List[int]:
         """
         Create a bow representation of a list of tokens.
 
@@ -385,26 +385,29 @@ class Reach(object):
             A BOW representation of the list of items.
 
         """
+        # Handle single string input
         if isinstance(tokens, str):
-            raise ValueError("You passed a string instead of a list of tokens.")
-
+            tokens = [tokens]
+    
         out = []
-        for t in tokens:
-            try:
-                out.append(self.items[t])
-            except KeyError:
+    
+        for token in tokens:
+            if token in self.items:
+                # Token is in vocabulary, add its index
+                out.append(self.items[token])
+            else:
+                # Token is OOV
                 if remove_oov:
+                    # Skip OOV tokens
                     continue
-                if self.unk_index is None:
-                    raise ValueError(
-                        "You supplied OOV items but didn't "
-                        "provide the index of the replacement "
-                        "glyph. Either set remove_oov to True, "
-                        "or set unk_index to the index of the "
-                        "item which replaces any OOV items."
-                    )
-                out.append(self.unk_index)
-
+                else:
+                    # Replace with UNK if available
+                    if self.unk_index is not None:
+                        out.append(self.unk_index)
+                    else:
+                        # No UNK available, raise error
+                        raise KeyError(f"Token '{token}' is not in vocabulary and no UNK token is available.")
+    
         return out
 
     def transform(
