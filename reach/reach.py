@@ -62,32 +62,20 @@ class Reach(object):
 
     """
 
-    def __init__(
-        self,
-        vectors: Matrix,
-        items: List[str],
-        name: str = "",
-        unk_index: Optional[int] = None,
-    ) -> None:
+    def __init__(self, vectors: Matrix, items: List[str], name: str='',
+        unk_index: Optional[int]=None) ->None:
         """Initialize a Reach instance with an array and list of items."""
-        if len(items) != len(vectors):
-            raise ValueError(
-                "Your vector space and list of items are not the same length: "
-                f"{len(vectors)} != {len(items)}"
-            )
-        if isinstance(items, (dict, set)):
-            raise ValueError(
-                "Your item list is a set or dict, and might not "
-                "retain order in the conversion to internal look"
-                "-ups. Please convert it to list and check the "
-                "order."
-            )
-
-        self._items: Dict[str, int] = {w: idx for idx, w in enumerate(items)}
-        self._indices: Dict[int, str] = {idx: w for w, idx in self.items.items()}
-        self.vectors = np.asarray(vectors)
-        self.unk_index = unk_index
         self.name = name
+        self.unk_index = unk_index
+    
+        # Create item to index mapping
+        self._items = {item: idx for idx, item in enumerate(items)}
+    
+        # Create index to item mapping
+        self._indices = {idx: item for idx, item in enumerate(items)}
+    
+        # Set vectors using the property setter (which includes validation)
+        self.vectors = vectors
 
     def __len__(self) -> int:
         return len(self.items)
