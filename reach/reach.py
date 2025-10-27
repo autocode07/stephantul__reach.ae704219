@@ -367,6 +367,23 @@ class Reach(object):
             return self.vectors[index]
 
     def bow(self, tokens: Union[List[str], str], remove_oov: bool = False) -> List[int]:
+        for t in tokens:
+            try:
+                out.append(self.items[t])
+            except KeyError:
+                if remove_oov:
+                    continue
+                if self.unk_index is None:
+                    raise ValueError(
+                        "You supplied OOV items but didn't "
+                        "provide the index of the replacement "
+                        "glyph. Either set remove_oov to True, "
+                        "or set unk_index to the index of the "
+                        "item which replaces any OOV items."
+                    )
+                out.append(self.unk_index)
+
+        out = []
         """
         Create a bow representation of a list of tokens.
 
@@ -385,27 +402,10 @@ class Reach(object):
             A BOW representation of the list of items.
 
         """
-        if isinstance(tokens, str):
-            raise ValueError("You passed a string instead of a list of tokens.")
-
-        out = []
-        for t in tokens:
-            try:
-                out.append(self.items[t])
-            except KeyError:
-                if remove_oov:
-                    continue
-                if self.unk_index is None:
-                    raise ValueError(
-                        "You supplied OOV items but didn't "
-                        "provide the index of the replacement "
-                        "glyph. Either set remove_oov to True, "
-                        "or set unk_index to the index of the "
-                        "item which replaces any OOV items."
-                    )
-                out.append(self.unk_index)
 
         return out
+        if isinstance(tokens, str):
+            raise ValueError("You passed a string instead of a list of tokens.")
 
     def transform(
         self, corpus: List[List[str]], remove_oov: bool = False, norm: bool = False
