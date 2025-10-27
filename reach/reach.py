@@ -813,17 +813,13 @@ class Reach(object):
             file
 
         """
-        with open(path, "w") as f:
-
+        with open(path, 'w') as f:
             if write_header:
-                f.write(f"{self.vectors.shape[0]} {self.vectors.shape[1]}\n")
-
-            for i in range(len(self.items)):
-
-                w = self.indices[i]
-                vec = self.vectors[i]
-                vec_string = " ".join([str(x) for x in vec])
-                f.write(f"{w} {vec_string}\n")
+                f.write(f"{len(self.items)} {self.size}\n")
+        
+            for item in self.sorted_items:
+                vector_str = ' '.join(str(x) for x in self.vectors[self.items[item]])
+                f.write(f"{item} {vector_str}\n")
 
     def save_fast_format(self, filename: str) -> None:
         """
