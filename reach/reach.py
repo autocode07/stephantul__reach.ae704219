@@ -21,7 +21,7 @@ SimilarityResult = List[SimilarityItem]
 logger = logging.getLogger(__name__)
 
 
-class Reach(object):
+class Reach():
     """
     Work with vector representations of items.
 
