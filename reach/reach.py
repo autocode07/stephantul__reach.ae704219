@@ -321,7 +321,14 @@ class Reach(object):
 
     def __getitem__(self, item: str) -> np.ndarray:
         """Get the vector for a single item."""
-        return self.vectors[self.items[item]]
+        try:
+            index = self.items[item]
+            return self.vectors[index]
+        except KeyError:
+            if self.unk_index is not None:
+                return self.vectors[self.unk_index]
+            else:
+                raise KeyError(f"Item '{item}' not found and no unk_index specified")
 
     def vectorize(
         self,
