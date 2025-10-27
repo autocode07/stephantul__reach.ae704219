@@ -353,7 +353,6 @@ class Reach(object):
         """
         if not tokens:
             raise ValueError("You supplied an empty list.")
-        index = self.bow(tokens, remove_oov=remove_oov)
         if not index:
             raise ValueError(
                 f"You supplied a list with only OOV tokens: {tokens}, "
