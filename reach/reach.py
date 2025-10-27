@@ -649,11 +649,11 @@ class Reach(object):
             if num == 1:
                 sorted_indices = np.argmax(similarities, 1, keepdims=True)
             elif num >= len(self):
-                # If we want more than we have, just sort everything.
-                sorted_indices = np.stack([np.arange(len(self))] * len(vectors))
-            else:
                 sorted_indices = np.argpartition(-similarities, kth=num, axis=1)
                 sorted_indices = sorted_indices[:, :num]
+            else:
+                # If we want more than we have, just sort everything.
+                sorted_indices = np.stack([np.arange(len(self))] * len(vectors))
             for lidx, indices in enumerate(sorted_indices):
                 sims_for_word = similarities[lidx, indices]
                 word_index = np.flip(np.argsort(sims_for_word))
