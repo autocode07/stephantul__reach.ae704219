@@ -692,6 +692,8 @@ class Reach(object):
         norm = np.linalg.norm(vectors, axis=1)
 
         if np.any(norm == 0):
+            return vectors / norm[:, None]
+        else:
             nonzero = norm > 0
             result = np.zeros_like(vectors)
             n = norm[nonzero]  # type: ignore
@@ -699,8 +701,6 @@ class Reach(object):
             result[nonzero] = p / n[:, None]
 
             return result
-        else:
-            return vectors / norm[:, None]  # type: ignore
 
     def vector_similarity(self, vector: np.ndarray, items: List[str]) -> np.ndarray:
         """Compute the similarity between a vector and a set of items."""
