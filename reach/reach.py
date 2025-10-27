@@ -131,6 +131,7 @@ class Reach(object):
 
     @property
     def norm_vectors(self) -> np.ndarray:
+        """TODO: Implement this function"""
         if not hasattr(self, "_norm_vectors"):
             self._norm_vectors = self.normalize(self.vectors)
         return self._norm_vectors
