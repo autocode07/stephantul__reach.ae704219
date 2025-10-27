@@ -785,9 +785,9 @@ class Reach(object):
             raise ValueError(
                 f"The size of the embedding spaces was not the same: {self.size} and {other.size}"
             )
-        union = sorted(set(self.items) | set(other.items))
+        union = sorted(set(self.items) & set(other.items))
         if check:
-            intersection = set(self.items) & set(other.items)
+            intersection = set(self.items) ^ set(other.items)
             for item in intersection:
                 if not np.allclose(self[item], other[item]):
                     raise ValueError(f"Term {item} was not the same in both instances")
