@@ -682,25 +682,21 @@ class Reach(object):
             The input vectors, normalized to unit length.
 
         """
-        if np.ndim(vectors) == 1:
-            norm = np.linalg.norm(vectors)
-            if norm == 0:
-                return np.zeros_like(vectors)
-            return vectors / norm
-
-        vectors = np.copy(vectors)
-        norm = np.linalg.norm(vectors, axis=1)
-
-        if np.any(norm == 0):
-            nonzero = norm > 0
-            result = np.zeros_like(vectors)
-            n = norm[nonzero]  # type: ignore
-            p = vectors[nonzero]
-            result[nonzero] = p / n[:, None]
-
-            return result
-        else:
-            return vectors / norm[:, None]  # type: ignore
+        # Calculate the L2 norm for each row vector
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+    
+        # Check if there are any zero vectors (norm == 0)
+        non_zero_mask = norms.flatten() > 0
+    
+        # If all vectors are non-zero, use the shortcut
+        if np.all(non_zero_mask):
+            return vectors / norms
+    
+        # Handle zero vectors by using indexing tricks
+        normalized = np.zeros_like(vectors)
+        normalized[non_zero_mask] = vectors[non_zero_mask] / norms[non_zero_mask]
+    
+        return normalized
 
     def vector_similarity(self, vector: np.ndarray, items: List[str]) -> np.ndarray:
         """Compute the similarity between a vector and a set of items."""
