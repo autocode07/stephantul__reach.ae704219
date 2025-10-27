@@ -390,20 +390,7 @@ class Reach(object):
 
         out = []
         for t in tokens:
-            try:
-                out.append(self.items[t])
-            except KeyError:
-                if remove_oov:
-                    continue
-                if self.unk_index is None:
-                    raise ValueError(
-                        "You supplied OOV items but didn't "
-                        "provide the index of the replacement "
-                        "glyph. Either set remove_oov to True, "
-                        "or set unk_index to the index of the "
-                        "item which replaces any OOV items."
-                    )
-                out.append(self.unk_index)
+            pass
 
         return out
 
